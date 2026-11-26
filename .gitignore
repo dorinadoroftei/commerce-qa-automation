@@ -1,0 +1,12 @@
+node_modules/
+artifacts/
+test-results/
+playwright-report/
+bin/
+obj/
+target/
+.env
+.env.*
+*.user
+.idea/
+.vscode/

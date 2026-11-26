@@ -1,0 +1,69 @@
+name: Commerce QA
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  api-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  selenium:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Detect the runner browser
+        shell: bash
+        run: |
+          if command -v google-chrome >/dev/null && command -v chromedriver >/dev/null; then
+            echo "CHROME_BINARY=$(command -v google-chrome)" >> "$GITHUB_ENV"
+            echo "CHROME_DRIVER=$(command -v chromedriver)" >> "$GITHUB_ENV"
+          fi
+      - name: Selenium C#
+        run: npm run test:csharp
+      - name: Selenium Java
+        if: success() || failure()
+        run: npm run test:java
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selenium-test-evidence
+          path: |
+            artifacts/csharp/
+            tests/java/target/surefire-reports/
+  playwright:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:playwright
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-test-evidence
+          path: |
+            artifacts/playwright/
+            test-results/

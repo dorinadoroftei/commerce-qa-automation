@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-26",
+  "browser": "Chromium Headless Shell 158",
+  "csharp": {
+    "source": "runner console",
+    "cases": [
+      {
+        "case": "CS-01 discovery and deduplication",
+        "status": "passed"
+      },
+      {
+        "case": "CS-02 cart quantity and totals",
+        "status": "passed"
+      },
+      {
+        "case": "CS-03 manual-review gate, automated control path",
+        "status": "passed"
+      },
+      {
+        "case": "CS-04 diagnostic PNG output",
+        "status": "passed"
+      }
+    ]
+  },
+  "java": {
+    "source": "Maven Surefire report",
+    "cases": [
+      {
+        "case": "cartUpdatesWithoutRefreshAndReturnsToEmpty",
+        "status": "passed"
+      },
+      {
+        "case": "discoversDelayedProductsAndDeduplicates",
+        "status": "passed"
+      }
+    ]
+  },
+  "playwright": {
+    "source": "Playwright JUnit report",
+    "cases": [
+      {
+        "case": "PW-01 loads the later catalog page and flags nonpurchasable stock",
+        "status": "passed"
+      },
+      {
+        "case": "PW-02 rejects an overstock update and preserves the last valid subtotal",
+        "status": "passed"
+      },
+      {
+        "case": "PW-03 continues after synthetic session confirmation",
+        "status": "passed"
+      }
+    ]
+  }
+}

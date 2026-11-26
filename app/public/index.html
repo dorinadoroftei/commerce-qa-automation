@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commerce QA Demo</title>
+  <link rel="stylesheet" href="/shop.css">
+  <script type="module" src="/shop.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Commerce QA Demo</h1>
+    <section id="review" aria-labelledby="review-heading" hidden>
+      <h2 id="review-heading">Manual review</h2>
+      <p>Confirm this synthetic test session to open the catalog.</p>
+      <button type="button" id="approve">Confirm demo session</button>
+    </section>
+    <section id="catalog" aria-labelledby="catalog-heading" hidden>
+      <h2 id="catalog-heading">Catalog</h2>
+      <p id="catalog-status" role="status"></p>
+      <ul id="products"></ul>
+      <button type="button" id="more" disabled>Load more products</button>
+    </section>
+    <section id="cart" aria-labelledby="cart-heading" hidden>
+      <h2 id="cart-heading">Cart</h2>
+      <p id="cart-status" role="status"></p>
+      <ul id="cart-lines"></ul>
+      <p>Items <output id="cart-count">0</output></p>
+      <p>Subtotal <output id="cart-subtotal">$0.00</output></p>
+      <p id="cart-error" role="alert" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
